@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventify - Event Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8fc;
+    color: #333;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(90deg,#7b2ff7,#f107a3);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: white;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin: 12px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ffe66d;
+}
+
+.book-btn {
+    background: #ffe66d;
+    color: #6928bb;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 440px;
+    background:
+    linear-gradient(90deg,rgba(48,12,85,.8),rgba(80,20,110,.3)),
+    url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #ff4fa3;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* Sections */
+
+section {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 34px;
+    color: #792de0;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+/* Search */
+
+.search-box {
+    width: 80%;
+    max-width: 500px;
+    padding: 15px;
+    border: 2px solid #d8b5ff;
+    border-radius: 30px;
+    margin-bottom: 35px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* Event Cards */
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #e7d6f4;
+    transition: .3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+}
+
+.event-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.event-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.event-info h3 {
+    color: #7526c7;
+    margin-bottom: 12px;
+}
+
+.event-info p {
+    margin: 8px 0;
+    color: #666;
+}
+
+.event-info button {
+    background: linear-gradient(90deg,#792de0,#f107a3);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+/* Booking */
+
+.booking {
+    background: linear-gradient(120deg,#fce0f0,#e5d6ff);
+}
+
+.booking-form {
+    background: white;
+    max-width: 550px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #d8c4eb;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.booking-form button {
+    width: 100%;
+    padding: 14px;
+    background: #a32ce0;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* My Bookings */
+
+.booking-item {
+    background: white;
+    padding: 18px;
+    margin: 12px auto;
+    max-width: 550px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #eadcf3;
+    text-align: left;
+}
+
+.empty {
+    color: #777;
+}
+
+/* About */
+
+.about {
+    background: #fff0f8;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+    background: #46216c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎉 Eventify</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#events">Events</a>
+        <a href="#booking">Book Event</a>
+        <a href="#mybookings">My Bookings</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="book-btn"
+    onclick="location.href='#booking'">
+    Book Now
+    </button>
+</header>
+
+<!-- Home -->
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Make Every Moment Special! ✨</h1>
+        <p>
+        Discover amazing events, create memories
+        and celebrate life's beautiful moments.
+        </p>
+        <a href="#events">Explore Events →</a>
+    </div>
+</div>
+
+<!-- Events -->
+
+<section id="events">
+
+    <h2 class="section-title">🎊 Upcoming Events</h2>
+
+    <p class="subtitle">
+    Find your favourite events and join the celebration!
+    </p>
+
+    <input type="text" class="search-box"
+    id="search"
+    placeholder="🔍 Search events..."
+    oninput="searchEvents()">
+
+    <div class="events" id="event-list"></div>
+
+</section>
+
+<!-- Booking Form -->
+
+<section class="booking" id="booking">
+
+    <h2 class="section-title">🎟️ Book Your Event</h2>
+
+    <p class="subtitle">
+    Fill in your details to register.
+    </p>
+
+    <form class="booking-form" id="bookingForm">
+
+        <input type="text" id="name"
+        placeholder="Enter your name" required>
+
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <select id="event" required>
+            <option value="">Select an Event</option>
+            <option>Birthday Celebration</option>
+            <option>Wedding Celebration</option>
+            <option>Music Concert</option>
+            <option>College Fest</option>
+            <option>Technology Conference</option>
+            <option>Art Exhibition</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <input type="number" id="tickets"
+        placeholder="Number of Tickets"
+        min="1" max="10" required>
+
+        <button type="submit">
+            Confirm Booking 🎉
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+</section>
+
+<!-- My Bookings -->
+
+<section id="mybookings">
+
+    <h2 class="section-title">📋 My Bookings</h2>
+
+    <p class="subtitle">
+    Your registered events will appear here.
+    </p>
+
+    <div id="booking-list">
+        <p class="empty">No bookings yet!</p>
+    </div>
+
+</section>
+
+<!-- About -->
+
+<section class="about" id="about">
+
+    <h2 class="section-title">💜 About Eventify</h2>
+
+    <p>
+    Eventify is your destination for discovering
+    and booking exciting events. From birthday
+    celebrations to music concerts and college
+    festivals, we help make every occasion special.
+    Join us and create unforgettable memories!
+    </p>
+
+</section>
+
+<footer id="contact">
+    <h3>🎉 Eventify</h3>
+    <p>Make Memories. Celebrate Moments.</p>
+    <p>Email: hello@eventify.com</p>
+    <p>© 2026 Eventify. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Event Data
+
+const events = [
+
+{
+name: "Birthday Celebration",
+date: "15 January 2027",
+location: "Coimbatore",
+price: 499,
+image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600",
+category: "Birthday"
+},
+
+{
+name: "Wedding Celebration",
+date: "20 January 2027",
+location: "Erode",
+price: 999,
+image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600",
+category: "Wedding"
+},
+
+{
+name: "Music Concert",
+date: "25 January 2027",
+location: "Chennai",
+price: 799,
+image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600",
+category: "Music"
+},
+
+{
+name: "College Fest",
+date: "5 February 2027",
+location: "Tiruppur",
+price: 299,
+image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600",
+category: "College"
+},
+
+{
+name: "Technology Conference",
+date: "10 February 2027",
+location: "Coimbatore",
+price: 599,
+image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600",
+category: "Technology"
+},
+
+{
+name: "Art Exhibition",
+date: "15 February 2027",
+location: "Salem",
+price: 199,
+image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600",
+category: "Art"
+}
+
+];
+
+// Display Events
+
+function displayEvents(list) {
+
+    const container =
+    document.getElementById("event-list");
+
+    container.innerHTML = list.map(e => `
+
+        <div class="event-card">
+
+            <img src="${e.image}" alt="${e.name}">
+
+            <div class="event-info">
+
+                <h3>${e.name}</h3>
+
+                <p>📅 ${e.date}</p>
+
+                <p>📍 ${e.location}</p>
+
+                <p>🎟️ ₹${e.price}</p>
+
+                <button onclick="selectEvent('${e.name}')">
+                    Book This Event
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+// Search Events
+
+function searchEvents() {
+
+    const value =
+    document.getElementById("search")
+    .value.toLowerCase();
+
+    const filtered = events.filter(e =>
+        e.name.toLowerCase().includes(value) ||
+        e.location.toLowerCase().includes(value)
+    );
+
+    displayEvents(filtered);
+
+}
+
+// Select Event
+
+function selectEvent(name) {
+
+    document.getElementById("event").value = name;
+
+    document.getElementById("booking")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+// Booking Data
+
+let bookings = [];
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name =
+    document.getElementById("name").value;
+
+    const email =
+    document.getElementById("email").value;
+
+    const event =
+    document.getElementById("event").value;
+
+    const date =
+    document.getElementById("date").value;
+
+    const tickets =
+    document.getElementById("tickets").value;
+
+    bookings.push({
+        name,
+        email,
+        event,
+        date,
+        tickets
+    });
+
+    displayBookings();
+
+    document.getElementById("message").innerText =
+    "🎉 Booking Successful! Thank you, " + name;
+
+    this.reset();
+
+});
+
+// Display Bookings
+
+function displayBookings() {
+
+    const container =
+    document.getElementById("booking-list");
+
+    container.innerHTML = bookings.map((b,index) => `
+
+        <div class="booking-item">
+
+            <h3>🎟️ ${b.event}</h3>
+
+            <p>👤 Name: ${b.name}</p>
+
+            <p>📧 Email: ${b.email}</p>
+
+            <p>📅 Date: ${b.date}</p>
+
+            <p>🎫 Tickets: ${b.tickets}</p>
+
+            <button onclick="cancelBooking(${index})">
+                Cancel Booking
+            </button>
+
+        </div>
+
+    `).join("") || '<p class="empty">No bookings yet!</p>';
+
+}
+
+// Cancel Booking
+
+function cancelBooking(index) {
+
+    if(confirm("Do you want to cancel this booking?")) {
+
+        bookings.splice(index,1);
+
+        displayBookings();
+
+    }
+
+}
+
+// Initial Display
+
+displayEvents(events);
+
+</script>
+
+</body>
+</html>
